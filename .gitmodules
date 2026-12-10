@@ -1,0 +1,3 @@
+[submodule "claude/.claude/mods/framed-messages"]
+	path = claude/.claude/mods/framed-messages
+	url = git@github.com:anthonyespirat/framed-messages.git
