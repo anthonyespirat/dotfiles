@@ -1,18 +1,19 @@
 # If you come from bash you might have to change your $PATH.
 # export PATH=$HOME/bin:$HOME/.local/bin:/usr/local/bin:$PATH
-
+# Secrets stay out of the dotfiles repo: put the exports in ~/.zsh_secrets.
+[ -f "$HOME/.zsh_secrets" ] && source "$HOME/.zsh_secrets"
+export EDITOR="code --wait"
 # Path to your Oh My Zsh installation.
 export ZSH="$HOME/.oh-my-zsh"
-
+export OPENCODE_EXPERIMENTAL_PLAN_MODE=1
 # Set name of the theme to load --- if set to "random", it will
 # load a random theme each time Oh My Zsh is loaded, in which case,
 # to know which specific one was loaded, run: echo $RANDOM_THEME
 # See https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
-ZSH_THEME="gozilla"
-source /usr/share/nvm/init-nvm.sh
+ZSH_THEME="robbyrussell"
 
 # Set list of themes to pick from when loading at random
-# Setting this variable when ZSH_THEME=random willcd .. cause zsh to load
+# Setting this variable when ZSH_THEME=random will cause zsh to load
 # a theme from this variable instead of looking in $ZSH/themes/
 # If set to an empty array, this variable will have no effect.
 # ZSH_THEME_RANDOM_CANDIDATES=( "robbyrussell" "agnoster" )
@@ -21,7 +22,7 @@ source /usr/share/nvm/init-nvm.sh
 # CASE_SENSITIVE="true"
 
 # Uncomment the following line to use hyphen-insensitive completion.
-# Case-sensitive completion must be off. _ and -bb will be interchangeable.
+# Case-sensitive completion must be off. _ and - will be interchangeable.
 # HYPHEN_INSENSITIVE="true"
 
 # Uncomment one of the following lines to change the auto-update behavior
@@ -71,10 +72,7 @@ source /usr/share/nvm/init-nvm.sh
 # Custom plugins may be added to $ZSH_CUSTOM/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
-plugins=(
-    git
-    zsh-autosuggestions
-)
+plugins=(git)
 
 source $ZSH/oh-my-zsh.sh
 
@@ -107,7 +105,73 @@ source $ZSH/oh-my-zsh.sh
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
 
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+
+export VSCODE_AGENT_HOST_CODEX_SDK_ROOT="$(print -r -- "$NVM_DIR"/versions/node/v*/lib/node_modules/@openai/codex(N/nOn[1]))"
+
+# Ajoutez cette fonction dans votre ~/.bashrc ou ~/.bash_aliases
+laptop() {
+    # Lire la première ligne du fichier .aerospace.toml
+    first_line=$(head -n 1 ~/.aerospace.toml)
+
+    # Vérifier si la première ligne est "#laptop"
+    if [[ "$first_line" == "#laptop" ]]; then
+        echo "La configuration laptop est déjà active."
+        return
+    fi
+
+    # Échanger les fichiers
+    mv ~/.aerospace.toml ~/.config/aerospace/.desktop.toml
+    mv ~/.config/aerospace/.laptop.toml ~/.aerospace.toml
+    aerospace reload-config
+    echo "Laptop configuration activated."
+
+}
+
+desktop() {
+    # Lire la première ligne du fichier .aerospace.toml
+    first_line=$(head -n 1 ~/.aerospace.toml)
+
+    # Vérifier si la première ligne est "#desktop"
+    if [[ "$first_line" == "#desktop" ]]; then
+        echo "La configuration desktop est déjà active."
+        return
+    fi
+    # Échanger les fichiers
+    mv ~/.aerospace.toml ~/.config/aerospace/.laptop.toml
+    mv ~/.config/aerospace/.desktop.toml ~/.aerospace.toml
+    aerospace reload-config
+    echo "Desktop configuration activated."
+}
+
+# Added by LM Studio CLI (lms)
+export PATH="$PATH:/Users/nox/.lmstudio/bin"
+
+export GPG_TTY=$(tty)
+export PATH="/opt/homebrew/opt/php@8.2/bin:$PATH"
+export PATH="/opt/homebrew/opt/php@8.2/sbin:$PATH"
+
+PATH=~/.console-ninja/.bin:$PATH
+# Created by `pipx` on 2025-08-04 11:45:25
+export PATH="$PATH:/Users/nox/.local/bin"
+
 # opencode
-export PATH=/home/nox/.opencode/bin:$PATH
-export PATH=$HOME/.local/bin:$PATH
-export WARP_ENABLE_WAYLAND=1
+export PATH=/Users/nox/.opencode/bin:$PATH
+
+# bun completions
+[ -s "/Users/nox/.bun/_bun" ] && source "/Users/nox/.bun/_bun"
+
+# bun
+export BUN_INSTALL="$HOME/.bun"
+export PATH="$BUN_INSTALL/bin:$PATH"
+
+source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+
+# Added by Antigravity
+export PATH="/Users/nox/.antigravity/antigravity/bin:$PATH"
+export PATH="$HOME/.local/bin:$PATH"
+
+# Superset CLI
+export PATH="/Users/nox/superset/bin:$PATH"
