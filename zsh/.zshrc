@@ -2,7 +2,7 @@
 # export PATH=$HOME/bin:$HOME/.local/bin:/usr/local/bin:$PATH
 # Secrets stay out of the dotfiles repo: put the exports in ~/.zsh_secrets.
 [ -f "$HOME/.zsh_secrets" ] && source "$HOME/.zsh_secrets"
-export EDITOR="code --wait"
+if command -v code >/dev/null; then export EDITOR="code --wait"; fi
 # Path to your Oh My Zsh installation.
 export ZSH="$HOME/.oh-my-zsh"
 export OPENCODE_EXPERIMENTAL_PLAN_MODE=1
@@ -10,7 +10,7 @@ export OPENCODE_EXPERIMENTAL_PLAN_MODE=1
 # load a random theme each time Oh My Zsh is loaded, in which case,
 # to know which specific one was loaded, run: echo $RANDOM_THEME
 # See https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
-ZSH_THEME="robbyrussell"
+if [[ $OSTYPE == darwin* ]]; then ZSH_THEME="robbyrussell"; else ZSH_THEME="gozilla"; fi
 
 # Set list of themes to pick from when loading at random
 # Setting this variable when ZSH_THEME=random will cause zsh to load
@@ -73,6 +73,8 @@ ZSH_THEME="robbyrussell"
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
 plugins=(git)
+# On Linux, zsh-autosuggestions is an Oh My Zsh custom plugin; on macOS it comes from Homebrew (below).
+[[ $OSTYPE != darwin* ]] && plugins+=(zsh-autosuggestions)
 
 source $ZSH/oh-my-zsh.sh
 
@@ -106,72 +108,82 @@ source $ZSH/oh-my-zsh.sh
 # alias ohmyzsh="mate ~/.oh-my-zsh"
 
 export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+if [ -s /usr/share/nvm/init-nvm.sh ]; then
+    source /usr/share/nvm/init-nvm.sh  # Arch package
+elif [ -s "$NVM_DIR/nvm.sh" ]; then
+    \. "$NVM_DIR/nvm.sh"  # This loads nvm
+fi
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
 export VSCODE_AGENT_HOST_CODEX_SDK_ROOT="$(print -r -- "$NVM_DIR"/versions/node/v*/lib/node_modules/@openai/codex(N/nOn[1]))"
 
-# Ajoutez cette fonction dans votre ~/.bashrc ou ~/.bash_aliases
-laptop() {
-    # Lire la première ligne du fichier .aerospace.toml
-    first_line=$(head -n 1 ~/.aerospace.toml)
-
-    # Vérifier si la première ligne est "#laptop"
-    if [[ "$first_line" == "#laptop" ]]; then
-        echo "La configuration laptop est déjà active."
-        return
-    fi
-
-    # Échanger les fichiers
-    mv ~/.aerospace.toml ~/.config/aerospace/.desktop.toml
-    mv ~/.config/aerospace/.laptop.toml ~/.aerospace.toml
-    aerospace reload-config
-    echo "Laptop configuration activated."
-
-}
-
-desktop() {
-    # Lire la première ligne du fichier .aerospace.toml
-    first_line=$(head -n 1 ~/.aerospace.toml)
-
-    # Vérifier si la première ligne est "#desktop"
-    if [[ "$first_line" == "#desktop" ]]; then
-        echo "La configuration desktop est déjà active."
-        return
-    fi
-    # Échanger les fichiers
-    mv ~/.aerospace.toml ~/.config/aerospace/.laptop.toml
-    mv ~/.config/aerospace/.desktop.toml ~/.aerospace.toml
-    aerospace reload-config
-    echo "Desktop configuration activated."
-}
-
-# Added by LM Studio CLI (lms)
-export PATH="$PATH:/Users/nox/.lmstudio/bin"
-
 export GPG_TTY=$(tty)
-export PATH="/opt/homebrew/opt/php@8.2/bin:$PATH"
-export PATH="/opt/homebrew/opt/php@8.2/sbin:$PATH"
-
-PATH=~/.console-ninja/.bin:$PATH
-# Created by `pipx` on 2025-08-04 11:45:25
-export PATH="$PATH:/Users/nox/.local/bin"
 
 # opencode
-export PATH=/Users/nox/.opencode/bin:$PATH
+export PATH=$HOME/.opencode/bin:$PATH
 
 # bun completions
-[ -s "/Users/nox/.bun/_bun" ] && source "/Users/nox/.bun/_bun"
+[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
 
 # bun
 export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
 
-source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
-
-# Added by Antigravity
-export PATH="/Users/nox/.antigravity/antigravity/bin:$PATH"
 export PATH="$HOME/.local/bin:$PATH"
 
-# Superset CLI
-export PATH="/Users/nox/superset/bin:$PATH"
+if [[ $OSTYPE == darwin* ]]; then
+    # Ajoutez cette fonction dans votre ~/.bashrc ou ~/.bash_aliases
+    laptop() {
+        # Lire la première ligne du fichier .aerospace.toml
+        first_line=$(head -n 1 ~/.aerospace.toml)
+
+        # Vérifier si la première ligne est "#laptop"
+        if [[ "$first_line" == "#laptop" ]]; then
+            echo "La configuration laptop est déjà active."
+            return
+        fi
+
+        # Échanger les fichiers
+        mv ~/.aerospace.toml ~/.config/aerospace/.desktop.toml
+        mv ~/.config/aerospace/.laptop.toml ~/.aerospace.toml
+        aerospace reload-config
+        echo "Laptop configuration activated."
+
+    }
+
+    desktop() {
+        # Lire la première ligne du fichier .aerospace.toml
+        first_line=$(head -n 1 ~/.aerospace.toml)
+
+        # Vérifier si la première ligne est "#desktop"
+        if [[ "$first_line" == "#desktop" ]]; then
+            echo "La configuration desktop est déjà active."
+            return
+        fi
+        # Échanger les fichiers
+        mv ~/.aerospace.toml ~/.config/aerospace/.laptop.toml
+        mv ~/.config/aerospace/.desktop.toml ~/.aerospace.toml
+        aerospace reload-config
+        echo "Desktop configuration activated."
+    }
+
+    # Added by LM Studio CLI (lms)
+    export PATH="$PATH:$HOME/.lmstudio/bin"
+
+    export PATH="/opt/homebrew/opt/php@8.2/bin:$PATH"
+    export PATH="/opt/homebrew/opt/php@8.2/sbin:$PATH"
+
+    PATH=~/.console-ninja/.bin:$PATH
+    # Created by `pipx` on 2025-08-04 11:45:25
+    export PATH="$PATH:$HOME/.local/bin"
+
+    source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+
+    # Added by Antigravity
+    export PATH="$HOME/.antigravity/antigravity/bin:$PATH"
+
+    # Superset CLI
+    export PATH="$HOME/superset/bin:$PATH"
+else
+    export WARP_ENABLE_WAYLAND=1
+fi

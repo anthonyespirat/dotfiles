@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/usr/bin/env node /Users/nox/.tokentracker/bin/notify.cjs --source=claude"
+            "command": "[ -f \"$HOME/.tokentracker/bin/notify.cjs\" ] && /usr/bin/env node \"$HOME/.tokentracker/bin/notify.cjs\" --source=claude || true"
           }
         ]
       },
@@ -22,7 +22,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"/Users/nox/.hindsight/coding-agents/dist/claude-stop-hook.js\"",
+            "command": "[ -f \"$HOME/.hindsight/coding-agents/dist/claude-stop-hook.js\" ] && node \"$HOME/.hindsight/coding-agents/dist/claude-stop-hook.js\" || true",
             "timeout": 60
           }
         ]
@@ -52,7 +52,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/usr/bin/env node /Users/nox/.tokentracker/bin/notify.cjs --source=claude"
+            "command": "[ -f \"$HOME/.tokentracker/bin/notify.cjs\" ] && /usr/bin/env node \"$HOME/.tokentracker/bin/notify.cjs\" --source=claude || true"
           }
         ]
       },
@@ -90,7 +90,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash '/Users/nox/.claude/hooks/herdr-agent-state.sh' session",
+            "command": "bash \"$HOME/.claude/hooks/herdr-agent-state.sh\" session",
             "timeout": 10
           }
         ]
@@ -107,7 +107,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"/Users/nox/.hindsight/coding-agents/dist/claude-sessionstart-hook.js\"",
+            "command": "[ -f \"$HOME/.hindsight/coding-agents/dist/claude-sessionstart-hook.js\" ] && node \"$HOME/.hindsight/coding-agents/dist/claude-sessionstart-hook.js\" || true",
             "timeout": 30
           }
         ]
@@ -116,7 +116,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/usr/bin/env node /Users/nox/.tokentracker/bin/notify.cjs --source=claude"
+            "command": "[ -f \"$HOME/.tokentracker/bin/notify.cjs\" ] && /usr/bin/env node \"$HOME/.tokentracker/bin/notify.cjs\" --source=claude || true"
           }
         ]
       },
@@ -143,7 +143,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"/Users/nox/.hindsight/coding-agents/dist/claude-hook.js\"",
+            "command": "[ -f \"$HOME/.hindsight/coding-agents/dist/claude-hook.js\" ] && node \"$HOME/.hindsight/coding-agents/dist/claude-hook.js\" || true",
             "timeout": 30
           }
         ]
@@ -392,7 +392,7 @@
   },
   "statusLine": {
     "type": "command",
-    "command": "/Users/nox/.claude/statusline.sh"
+    "command": "\"$HOME/.claude/statusline.sh\""
   },
   "enabledPlugins": {
     "gitkraken-hooks@gitkraken": true,
@@ -402,13 +402,13 @@
     "gitkraken": {
       "source": {
         "source": "directory",
-        "path": "/Users/nox/.claude/plugins/marketplaces/gitkraken"
+        "path": "~/.claude/plugins/marketplaces/gitkraken"
       }
     },
     "framed-messages": {
       "source": {
         "source": "directory",
-        "path": "/Users/nox/.claude/mods/framed-messages"
+        "path": "~/.claude/mods/framed-messages"
       }
     }
   },
@@ -448,29 +448,29 @@
   "skipDangerousModePermissionPrompt": true,
   "theme": "custom:doom-tokyo-night",
   "syncAgent": {
-    "source": "/Users/nox/.agents",
+    "source": "~/.agents",
     "agents": {},
     "skills": {
-      ".DS_Store": "/Users/nox/.agents/skills/.DS_Store",
-      "caveman": "/Users/nox/.agents/skills/caveman",
-      "caveman-help": "/Users/nox/.agents/skills/caveman-help",
-      "caveman-review": "/Users/nox/.agents/skills/caveman-review",
-      "chrome-devtools": "/Users/nox/.agents/skills/chrome-devtools",
-      "debugger": "/Users/nox/.agents/skills/debugger",
-      "design-patterns": "/Users/nox/.agents/skills/design-patterns",
-      "find-skills": "/Users/nox/.agents/skills/find-skills",
-      "frontend-dev": "/Users/nox/.agents/skills/frontend-dev",
-      "gh-cli": "/Users/nox/.agents/skills/gh-cli",
-      "handoff": "/Users/nox/.agents/skills/handoff",
-      "impeccable": "/Users/nox/.agents/skills/impeccable",
-      "mermaid": "/Users/nox/.agents/skills/mermaid",
-      "neverthrow-safetry-class": "/Users/nox/.agents/skills/neverthrow-safetry-class",
-      "nodejs-security-audit": "/Users/nox/.agents/skills/nodejs-security-audit",
-      "opencode-skill-creator": "/Users/nox/.agents/skills/opencode-skill-creator",
-      "pr-description": "/Users/nox/.agents/skills/pr-description",
-      "react-component-pattern": "/Users/nox/.agents/skills/react-component-pattern",
-      "typescript": "/Users/nox/.agents/skills/typescript",
-      "worktree-clean": "/Users/nox/.agents/skills/worktree-clean"
+      ".DS_Store": "~/.agents/skills/.DS_Store",
+      "caveman": "~/.agents/skills/caveman",
+      "caveman-help": "~/.agents/skills/caveman-help",
+      "caveman-review": "~/.agents/skills/caveman-review",
+      "chrome-devtools": "~/.agents/skills/chrome-devtools",
+      "debugger": "~/.agents/skills/debugger",
+      "design-patterns": "~/.agents/skills/design-patterns",
+      "find-skills": "~/.agents/skills/find-skills",
+      "frontend-dev": "~/.agents/skills/frontend-dev",
+      "gh-cli": "~/.agents/skills/gh-cli",
+      "handoff": "~/.agents/skills/handoff",
+      "impeccable": "~/.agents/skills/impeccable",
+      "mermaid": "~/.agents/skills/mermaid",
+      "neverthrow-safetry-class": "~/.agents/skills/neverthrow-safetry-class",
+      "nodejs-security-audit": "~/.agents/skills/nodejs-security-audit",
+      "opencode-skill-creator": "~/.agents/skills/opencode-skill-creator",
+      "pr-description": "~/.agents/skills/pr-description",
+      "react-component-pattern": "~/.agents/skills/react-component-pattern",
+      "typescript": "~/.agents/skills/typescript",
+      "worktree-clean": "~/.agents/skills/worktree-clean"
     }
   }
 }
