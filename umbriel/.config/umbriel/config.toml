@@ -219,8 +219,8 @@ numlock_toggle = true
 [keybinds]
 
 # Applications and session
-"Mod+Return" = { action = "spawn kitty", repeat = false }
-"Mod" = "spawn noctalia msg panel-toggle launcher"
+"Mod+Return" = { action = "spawn ghostty", repeat = false }
+"Mod+Space" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
 "Mod+Q" = { action = "window-close", repeat = false }
 "Mod+Escape" = "session-quit"
 "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
@@ -239,8 +239,8 @@ numlock_toggle = true
 
 # Focus and movement
 "Mod+Left" = "window-focus-left"
-"Mod+Down" = "window-focus-down"
-"Mod+Up" = "window-focus-up"
+"Mod+Down" = "output-focus-down"
+"Mod+Up" = "output-focus-up"
 "Mod+Right" = "window-focus-right"
 "Mod+H" = "window-focus-left"
 "Mod+J" = "window-focus-down"
@@ -313,7 +313,7 @@ numlock_toggle = true
 "Mod+Shift+V" = "window-move-to-workspace V"
 # Scratchpad
 "Mod+Shift+Space" = { action = "window-move-to-scratchpad", repeat = false }
-"Mod+Space" = "scratchpad-toggle"
+"Mod+S" = "scratchpad-toggle"
 "Mod+Ctrl+Space" = { action = "window-restore-from-scratchpad", repeat = false }
 "Mod+Tab" = "scratchpad-focus-next"
 
@@ -391,6 +391,11 @@ blur = true
 # [[window_rule]]
 # match.app_id = "^org[.]gnome[.]Nautilus$"
 # blur_client_requests = false
+
+# Zen s'ouvre toujours sur l'espace de travail B
+[[window_rule]]
+match.app_id = "^zen$"
+default_workspace = "B"
 
 [[window_rule]]
 match.app_id = "^dev.noctalia.Noctalia$"
@@ -602,6 +607,7 @@ home_output = "DP-2"
 [[workspace]]
 name = "2"
 home_output = "DP-1"
+layout.mode = "scrolling" # défilement horizontal façon Niri
 
 [[workspace]]
 name = "3"
