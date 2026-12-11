@@ -219,7 +219,7 @@ numlock_toggle = true
 [keybinds]
 
 # Applications and session
-"Mod+Return" = { action = "spawn ghostty", repeat = false }
+"Mod+Return" = { action = "spawn env GTK_IM_MODULE=simple ghostty", repeat = false }
 "Mod+Space" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
 "Mod+Q" = { action = "window-close", repeat = false }
 "Mod+Escape" = "session-quit"
