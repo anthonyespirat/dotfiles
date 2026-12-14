@@ -14,6 +14,7 @@ hl.on("hyprland.start", function ()
     hl.exec_cmd("hyprctl setcursor Bibata-Modern-Ice 24")
     hl.exec_cmd("swaync")
     hl.exec_cmd("pypr")
+    hl.exec_cmd("~/.config/hypr/scripts/handy-discord-mute.sh")
 end)
 
 -----------------------------
@@ -168,3 +169,6 @@ hl.layer_rule({
     match = { namespace = "vicinae" },
     no_anim = true
 })
+
+-- Managed by the Noctalia cursor plugin - edits here are overwritten.
+dofile("/home/nox/.config/hypr/cursor.lua")
