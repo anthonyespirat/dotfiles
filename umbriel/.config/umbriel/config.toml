@@ -183,6 +183,9 @@ radius = 3
 # tiled_edge_resize = false # true resizes tiled windows by dragging their edges
 #
 [input.keyboard]
+layout = "us"
+variant = "intl"
+options = "altwin:swap_lalt_lwin"
 numlock_toggle = true
 
 # Focus can follow the pointer across tiled, floating, and pinned windows.
@@ -225,6 +228,7 @@ numlock_toggle = true
 # Applications and session
 "Mod+Return" = { action = "spawn env GTK_IM_MODULE=simple ghostty", repeat = false }
 "Mod+Space" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
+"Ctrl+Page_Up" = { action = "spawn handy --toggle-transcription", repeat = false }
 "Mod+Q" = { action = "window-close", repeat = false }
 "Mod+Escape" = "session-quit"
 "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
