@@ -13,10 +13,14 @@
 # Optional split configuration
 # https://docs.noctalia.dev/umbriel/configuration/#include
 [include]
-files = []
+files = [
+    "shaders/community/cursor/trail/effect.toml",
+    "shaders/community/cursor/glow/effect.toml",
+    "shaders/community/cursor/trail-path/effect.toml",
+]
 
 [include.optional]
-files = []
+files = ["cursor.toml"]
 
 # ==============================================================================
 # General
@@ -236,6 +240,11 @@ numlock_toggle = true
 "XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
 "XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
 "XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
+
+# Screenshots
+"Mod+Shift+S" = { action = "spawn noctalia msg screenshot-region --copy-to-clipboard --save-to-file", repeat = false }
+"Shift+Print" = { action = "spawn noctalia msg screenshot-fullscreen --copy-to-clipboard --save-to-file", repeat = false }
+"Mod+Print" = { action = "spawn noctalia msg screenshot-window --copy-to-clipboard --save-to-file", repeat = false }
 
 # Focus and movement
 "Mod+Left" = "window-focus-left"
@@ -625,3 +634,9 @@ home_output = "DP-2"
 name = "V"
 home_output = "DP-2"
 
+[input.cursor]
+# cursor plugin: size = 25
+# cursor plugin: theme = "Adwaita"
+
+[effects]
+cursor = "trail"
