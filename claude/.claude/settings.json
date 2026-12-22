@@ -395,11 +395,18 @@
     "command": "\"$HOME/.claude/statusline.sh\""
   },
   "enabledPlugins": {
+    "ponytail@ponytail": true,
     "gitkraken-hooks@gitkraken": true,
     "framed-messages@framed-messages": true,
     "ts7-lsp@ts7-lsp": true
   },
   "extraKnownMarketplaces": {
+    "ponytail": {
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail"
+      }
+    },
     "gitkraken": {
       "source": {
         "source": "directory",
