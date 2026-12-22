@@ -1,0 +1,13 @@
+{
+  "name": "ts7-lsp",
+  "owner": {
+    "name": "anthonyespirat"
+  },
+  "plugins": [
+    {
+      "name": "ts7-lsp",
+      "source": "./",
+      "description": "Code intelligence from the project's own TypeScript 7"
+    }
+  ]
+}

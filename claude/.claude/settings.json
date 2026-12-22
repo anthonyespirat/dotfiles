@@ -396,7 +396,8 @@
   },
   "enabledPlugins": {
     "gitkraken-hooks@gitkraken": true,
-    "framed-messages@framed-messages": true
+    "framed-messages@framed-messages": true,
+    "ts7-lsp@ts7-lsp": true
   },
   "extraKnownMarketplaces": {
     "gitkraken": {
@@ -409,6 +410,12 @@
       "source": {
         "source": "directory",
         "path": "~/.claude/mods/framed-messages"
+      }
+    },
+    "ts7-lsp": {
+      "source": {
+        "source": "directory",
+        "path": "~/.claude/mods/ts7-lsp"
       }
     }
   },

@@ -1,0 +1,19 @@
+{
+  "typescript": {
+    "command": "sh",
+    "args": [
+      "-c",
+      "d=$PWD; while [ \"$d\" != / ]; do [ -x \"$d/node_modules/.bin/tsc\" ] && exec \"$d/node_modules/.bin/tsc\" --lsp --stdio; d=$(dirname \"$d\"); done; echo \"ts7-lsp: no node_modules/.bin/tsc found\" >&2; exit 1"
+    ],
+    "extensionToLanguage": {
+      ".ts": "typescript",
+      ".tsx": "typescriptreact",
+      ".mts": "typescript",
+      ".cts": "typescript",
+      ".js": "javascript",
+      ".jsx": "javascriptreact",
+      ".mjs": "javascript",
+      ".cjs": "javascript"
+    }
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "name": "ts7-lsp",
+  "version": "0.1.0",
+  "description": "Code intelligence from the project's own TypeScript 7 (tsc --lsp)"
+}
