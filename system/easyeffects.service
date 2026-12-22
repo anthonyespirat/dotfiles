@@ -1,0 +1,12 @@
+[Unit]
+Description=Easy Effects (ducking Discord)
+After=pipewire.service wireplumber.service graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/easyeffects --service-mode -w
+ExecStop=/usr/bin/easyeffects -q
+Restart=on-failure
+
+[Install]
+WantedBy=graphical-session.target
