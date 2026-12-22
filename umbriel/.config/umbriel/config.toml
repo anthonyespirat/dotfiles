@@ -28,7 +28,7 @@ files = ["cursor.toml"]
 # https://docs.noctalia.dev/umbriel/configuration/#general
 #
 [general]
-autostart = ["noctalia", "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"]
+autostart = ["noctalia", "vicinae server", "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"]
 # xwayland = false
 # Sharp X11 apps and games on scaled outputs; they see physical resolutions.
 # xwayland_native_resolution = true
@@ -227,7 +227,8 @@ numlock_toggle = true
 
 # Applications and session
 "Mod+Return" = { action = "spawn env GTK_IM_MODULE=simple ghostty", repeat = false }
-"Mod+Space" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
+"Mod+Space" = { action = "spawn vicinae toggle", repeat = false }
+"Mod+Ctrl+V" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
 "Ctrl+Page_Up" = { action = "spawn handy --toggle-transcription", repeat = false }
 "Mod+Q" = { action = "window-close", repeat = false }
 "Mod+Escape" = "session-quit"
