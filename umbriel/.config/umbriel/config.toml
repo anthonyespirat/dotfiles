@@ -325,10 +325,10 @@ numlock_toggle = true
 "Mod+Shift+B" = "window-move-to-workspace B"
 "Mod+Shift+V" = "window-move-to-workspace V"
 # Scratchpad
-"Mod+Shift+Space" = { action = "window-move-to-scratchpad", repeat = false }
-"Mod+S" = "scratchpad-toggle"
-"Mod+Ctrl+Space" = { action = "window-restore-from-scratchpad", repeat = false }
-"Mod+Tab" = "scratchpad-focus-next"
+"Mod+Shift+Space" = { action = "window-move-to-scratchpad main", repeat = false }
+"Mod+S" = "scratchpad-toggle main"
+"Mod+Ctrl+Space" = { action = "window-restore-from-scratchpad main", repeat = false }
+"Mod+Tab" = "scratchpad-focus-next main"
 
 # ==============================================================================
 # Layout
@@ -644,3 +644,13 @@ home_output = "DP-2"
 
 [effects]
 cursor = "trail"
+
+# Remplace le scratchpad implicite, qui disparaît dès qu'un scratchpad est nommé
+[[scratchpad]]
+name = "main"
+
+# Google Meet : reste affiché sur tous les workspaces de l'écran
+[[scratchpad]]
+name = "meet"
+sticky = true
+modal = false
